@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model KeysDataBase {
+  id         Int      @id @default(autoincrement())
+  key        String   @unique @map("Keys")
+  activated  Boolean   @default(false)
+  discordId  String?  @map("DiscordId")
+  hwid       String?  @map("HWID")
+  Blacklist  Boolean  @default(false)
+  expiresduration  String?  @map("ExpiredDuration")
+  canresethwidat DateTime? @map("canresethwid_at")
+  expiredAt  DateTime?  @map("ExpiredAt")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("KeysDataBase")
+}
